@@ -1,4 +1,13 @@
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
+const supabaseKey = (
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  import.meta.env.VITE_SUPABASE_ANON_KEY
+)?.trim();
+
+const isSupabaseConfigured = Boolean(supabaseUrl && supabaseKey);
+const supabase = isSupabaseConfigured ? createClient(supabaseUrl, supabaseKey) : null;
 
 export const FALLBACK_PLANS = [
   {
@@ -72,6 +81,15 @@ export const FALLBACK_TRAINERS = [
     image: 'https://images.unsplash.com/photo-1549476464-37392f717541?auto=format&fit=crop&w=700&q=85',
     bio: 'Provides practical nutrition guidance and meal planning.',
   },
+];
+
+export const WEEKLY_SCHEDULE = [
+  { day: 'Monday', morning: 'Strength training', afternoon: 'Cardio', evening: 'Chest & triceps' },
+  { day: 'Tuesday', morning: 'Cardio', afternoon: 'Yoga', evening: 'Back & biceps' },
+  { day: 'Wednesday', morning: 'Leg workout', afternoon: 'Mobility', evening: 'Legs & abs' },
+  { day: 'Thursday', morning: 'Strength training', afternoon: 'Yoga', evening: 'Shoulders' },
+  { day: 'Friday', morning: 'Cardio', afternoon: 'Functional training', evening: 'Full body' },
+  { day: 'Saturday', morning: 'HIIT', afternoon: 'Stretching', evening: 'Cross training' },
 ];
 
 export async function fetchTrainers() {

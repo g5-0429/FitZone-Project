@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 const NAV_LINKS = [
   ['Home', '/'],
@@ -7,7 +7,7 @@ const NAV_LINKS = [
   ['Plans', '/plans'],
 ];
 
-function Navbar() {
+export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
@@ -43,4 +43,22 @@ function Navbar() {
   );
 }
 
-export default Navbar;
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container footer-main">
+        <div>
+          <span className="logo">
+            <span className="logo-mark">↗</span> Fit<span>Zone</span>
+          </span>
+          <p>Stronger · Fitter · Healthier</p>
+        </div>
+      </div>
+
+      <div className="container footer-bottom">
+        <span>Made by Mayank Singla &amp; Hj Singh</span>
+        <span>Built for your next level.</span>
+      </div>
+    </footer>
+  );
+}

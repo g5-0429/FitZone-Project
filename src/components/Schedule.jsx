@@ -1,11 +1,4 @@
-const WEEKLY_SCHEDULE = [
-  { day: 'Monday', morning: 'Strength training', afternoon: 'Cardio', evening: 'Chest & triceps' },
-  { day: 'Tuesday', morning: 'Cardio', afternoon: 'Yoga', evening: 'Back & biceps' },
-  { day: 'Wednesday', morning: 'Leg workout', afternoon: 'Mobility', evening: 'Legs & abs' },
-  { day: 'Thursday', morning: 'Strength training', afternoon: 'Yoga', evening: 'Shoulders' },
-  { day: 'Friday', morning: 'Cardio', afternoon: 'Functional training', evening: 'Full body' },
-  { day: 'Saturday', morning: 'HIIT', afternoon: 'Stretching', evening: 'Cross training' },
-];
+import { WEEKLY_SCHEDULE } from '../gymService';
 
 function Schedule() {
   return (
