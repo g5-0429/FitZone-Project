@@ -1,0 +1,1 @@
+A responsive React SPA for the FitZone gym website, organized with a clean folder structure, Zustand global state, and Supabase (PostgreSQL)
